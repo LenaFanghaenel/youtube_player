@@ -290,6 +290,7 @@ function initGlobalEvents() {
                 setTapBlocker(true);
                 updatePlayButton();
                 showPlayButton(false);
+                if (needsMutedStart) startUnmute();
             } else if ((state === 2 || state === 0 || state === 5) && isPlaying) {
                 isPlaying = false;
                 setTapBlocker(false);
@@ -478,11 +479,11 @@ function stopProgressPolling() {
     }
 }
 
-function playerCommand(func) {
+function playerCommand(func, args) {
     const iframe = document.getElementById('player-iframe');
     try {
         iframe.contentWindow.postMessage(
-            JSON.stringify({ event: 'command', func: func, args: [] }),
+            JSON.stringify({ event: 'command', func: func, args: args || [] }),
             '*'
         );
     } catch (e) {
@@ -502,12 +503,45 @@ function playerHandshake() {
     }
 }
 
+function isIosDevice() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+let needsMutedStart = false;
+let unmuteRetryTimer = null;
+let captionsOffTimer = null;
+
+function startUnmute() {
+    clearTimeout(unmuteRetryTimer);
+    let tries = 0;
+    const send = () => {
+        playerCommand('unMute');
+        tries++;
+        if (tries < 5) unmuteRetryTimer = setTimeout(send, 400);
+    };
+    send();
+}
+
+function startCaptionsOff() {
+    clearInterval(captionsOffTimer);
+    let tries = 0;
+    captionsOffTimer = setInterval(() => {
+        playerCommand('setOption', ['captions', 'track', 'none']);
+        tries++;
+        if (tries >= 8) clearInterval(captionsOffTimer);
+    }, 500);
+}
+
 function playVideo(video) {
     const isAudio = currentCategory && currentCategory.type === 'audio';
     document.getElementById('audio-cover').classList.toggle('hidden', !isAudio);
     const iframe = document.getElementById('player-iframe');
+    needsMutedStart = isIosDevice();
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + video.videoId +
-        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&hl=de&cc_lang_pref=de&enablejsapi=1&origin=' +
+        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&hl=de&cc_lang_pref=de' +
+        (needsMutedStart ? '&mute=1' : '') +
+        '&enablejsapi=1&origin=' +
         encodeURIComponent(location.origin);
     updatePlayButton();
     lastPlayerInfo = null;
@@ -515,7 +549,8 @@ function playVideo(video) {
     document.getElementById('time-current').textContent = '0:00';
     document.getElementById('time-remaining').textContent = '-0:00';
     setTapBlocker(false);
-    showPlayButton(true);
+    showPlayButton(false);
+    startCaptionsOff();
     document.getElementById('player-overlay').classList.remove('hidden');
     startProgressPolling();
     setTimeout(requestFullscreen, 100);
@@ -584,6 +619,8 @@ function closeVideo() {
     clearTimeout(playButtonTimeout);
     clearTimeout(playFallbackTimer);
     clearTimeout(playRetryTimer);
+    clearTimeout(unmuteRetryTimer);
+    clearInterval(captionsOffTimer);
     stopProgressPolling();
     const iframe = document.getElementById('player-iframe');
     iframe.src = '';
