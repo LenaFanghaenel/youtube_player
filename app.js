@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'videoPlayerData';
-const APP_VERSION = 'v23';
+const APP_VERSION = 'v24';
 const EMOJIS = ['🎵', '🚂', '🦕', '🐶', '🚙', '🎨', '⚽', '🧸', '🌟', '🏰', '🍎', '🐳', '🚜', '🦄', '📚', '🦉'];
 const COLORS = ['#5f27cd', '#ee5253', '#ff9f43', '#10ac84', '#48dbfb', '#f368e9', '#54a0ff', '#feca57'];
 const DEFAULT_PIN = '1234';
@@ -510,9 +510,10 @@ function startCaptionsOff() {
     clearInterval(captionsOffTimer);
     let tries = 0;
     captionsOffTimer = setInterval(() => {
+        playerCommand('unloadModule', ['captions']);
         playerCommand('setOption', ['captions', 'track', 'none']);
         tries++;
-        if (tries >= 8) clearInterval(captionsOffTimer);
+        if (tries >= 24) clearInterval(captionsOffTimer);
     }, 500);
 }
 
