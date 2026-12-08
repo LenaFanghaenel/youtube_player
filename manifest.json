@@ -1,0 +1,26 @@
+{
+    "name": "Meine Videos",
+    "short_name": "Videos",
+    "description": "Eine sichere Video-App für Kinder mit Kategorien und YouTube-Videos",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#5f27cd",
+    "theme_color": "#5f27cd",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "icon_192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icon_512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["entertainment", "kids"],
+    "lang": "de"
+}

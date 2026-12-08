@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meine Videos</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5f27cd">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Meine Videos">
+
+    <link rel="apple-touch-icon" href="icon_192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon_192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon_512.png">
+    <link rel="icon" type="image/png" href="icon_192.png">
+
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+    <canvas id="background"></canvas>
+
+    <div class="app-container">
+        <main id="categories-view" class="view">
+            <div class="category-grid" id="category-grid"></div>
+        </main>
+
+        <main id="category-view" class="view hidden">
+            <button class="back-btn hidden" id="back-btn" title="Zurück">⬅️</button>
+            <div class="category-header">
+                <img id="category-head-image" class="category-head-image hidden" src="" alt="">
+                <h2 class="section-title" id="category-title"></h2>
+            </div>
+            <div class="video-grid" id="video-grid"></div>
+        </main>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav">
+        <button class="nav-item" data-nav="video"><span>📺</span>Videos</button>
+        <button class="nav-item" data-nav="audio"><span>🎧</span>Hörspiele</button>
+        <button class="nav-item" data-nav="settings"><span>⚙️</span>Einstellungen</button>
+    </nav>
+
+    <!-- Player Overlay -->
+    <div class="player-overlay hidden" id="player-overlay">
+        <div class="player-controls">
+            <button class="player-btn" id="close-player" title="Schließen">✖️</button>
+        </div>
+        <div class="player-frame">
+            <iframe id="player-iframe" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+            <div class="audio-cover hidden" id="audio-cover">🎧</div>
+            <div class="tap-blocker" id="tap-blocker"></div>
+            <button class="big-play-btn" id="toggle-play" title="Pause/Abspielen">⏸️</button>
+            <div class="video-progress hidden" id="video-progress">
+                <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="progress-times">
+                    <span id="time-current">0:00</span>
+                    <span id="time-remaining">-0:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN Modal -->
+    <div class="modal-overlay hidden" id="pin-modal">
+        <div class="modal-box pin-box">
+            <h2>Elternbereich</h2>
+            <p class="pin-hint">PIN eingeben</p>
+            <div class="pin-dots" id="pin-dots"></div>
+            <div class="pin-pad" id="pin-pad"></div>
+            <p class="pin-error hidden" id="pin-error">Falsche PIN! Bitte warte kurz.</p>
+            <button class="btn secondary" id="pin-cancel">Abbrechen</button>
+        </div>
+    </div>
+
+    <!-- Elternbereich -->
+    <div class="modal-overlay hidden" id="parent-modal">
+        <div class="modal-box parent-box">
+            <div class="parent-header">
+                <h2>🔧 Elternbereich</h2>
+                <button class="btn secondary small" id="parent-close">Fertig</button>
+            </div>
+
+            <div class="parent-section">
+                <h3>Kategorie hinzufügen</h3>
+                <div class="type-picker">
+                    <button type="button" class="btn secondary type-option selected" data-type="video">📺 Video</button>
+                    <button type="button" class="btn secondary type-option" data-type="audio">🎧 Hörspiel</button>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="new-cat-name" placeholder="Name der Kategorie" maxlength="30">
+                    <button class="btn primary" id="add-category">➕ Hinzufügen</button>
+                </div>
+                <div class="emoji-picker" id="emoji-picker"></div>
+            </div>
+
+            <div class="parent-section">
+                <h3>Kategorien verwalten</h3>
+                <div class="parent-list" id="parent-category-list"></div>
+            </div>
+
+            <div class="parent-section" id="parent-video-section">
+                <h3>Titel in <img id="parent-cat-image" class="category-head-image small hidden" src="" alt=""> <span id="parent-cat-title"></span></h3>
+                <div class="form-row">
+                    <input type="text" id="new-video-url" placeholder="YouTube-Link einfügen">
+                    <button class="btn primary" id="add-video">➕ Hinzufügen</button>
+                </div>
+                <div class="parent-list" id="parent-video-list"></div>
+            </div>
+
+            <div class="parent-section">
+                <h3>PIN ändern</h3>
+                <div class="form-row">
+                    <input type="password" id="new-pin" placeholder="Neue 4-stellige PIN" maxlength="4" inputmode="numeric">
+                    <button class="btn primary" id="save-pin">💾 Speichern</button>
+                </div>
+                <p class="form-hint" id="pin-status"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="app.js?v=4"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then((registration) => {
+                        console.log('Service Worker registriert:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker Registrierung fehlgeschlagen:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
