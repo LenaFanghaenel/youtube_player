@@ -1,4 +1,4 @@
-const CACHE_NAME = 'video-player-v17';
+const CACHE_NAME = 'video-player-v18';
 const ASSETS = [
     './',
     './index.html',
@@ -6,7 +6,12 @@ const ASSETS = [
     './app.js',
     './manifest.json',
     './icon_192.png',
-    './icon_512.png'
+    './icon_512.png',
+    './Ayuma.jpeg',
+    './Spidey.png',
+    './Perchten.jpeg',
+    './Singfingers.png',
+    './Conni.jpeg'
 ];
 
 self.addEventListener('install', (event) => {
