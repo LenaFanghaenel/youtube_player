@@ -21,6 +21,7 @@ let playButtonTimeout = null;
 let lastPlayerInfo = null;
 let progressInterval = null;
 let playFallbackTimer = null;
+let playRetryTimer = null;
 
 function loadData() {
     try {
@@ -284,6 +285,7 @@ function initGlobalEvents() {
             const state = msg.info.playerState;
             if (state === 1 && !isPlaying) {
                 clearTimeout(playFallbackTimer);
+                clearTimeout(playRetryTimer);
                 isPlaying = true;
                 setTapBlocker(true);
                 updatePlayButton();
@@ -505,7 +507,7 @@ function playVideo(video) {
     document.getElementById('audio-cover').classList.toggle('hidden', !isAudio);
     const iframe = document.getElementById('player-iframe');
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + video.videoId +
-        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=' +
+        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&hl=de&cc_lang_pref=de&enablejsapi=1&origin=' +
         encodeURIComponent(location.origin);
     updatePlayButton();
     lastPlayerInfo = null;
@@ -523,16 +525,24 @@ function setTapBlocker(active) {
     document.getElementById('tap-blocker').classList.toggle('active', active);
 }
 
-function togglePlay() {
-    if (!isPlaying) {
-        playerCommand('playVideo');
-        clearTimeout(playFallbackTimer);
-        playFallbackTimer = setTimeout(() => {
-            if (!isPlaying) {
+function attemptPlay(retriesLeft) {
+    playerCommand('playVideo');
+    clearTimeout(playRetryTimer);
+    playRetryTimer = setTimeout(() => {
+        if (!isPlaying) {
+            if (retriesLeft > 0) {
+                attemptPlay(retriesLeft - 1);
+            } else {
                 setTapBlocker(false);
                 document.getElementById('toggle-play').classList.add('hidden');
             }
-        }, 900);
+        }
+    }, 600);
+}
+
+function togglePlay() {
+    if (!isPlaying) {
+        attemptPlay(4);
     } else {
         playerCommand('pauseVideo');
         isPlaying = false;
@@ -573,6 +583,7 @@ function closeVideo() {
     exitFullscreen();
     clearTimeout(playButtonTimeout);
     clearTimeout(playFallbackTimer);
+    clearTimeout(playRetryTimer);
     stopProgressPolling();
     const iframe = document.getElementById('player-iframe');
     iframe.src = '';
