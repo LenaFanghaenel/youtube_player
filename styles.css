@@ -463,6 +463,11 @@ body {
     inset: 0;
     z-index: 10;
     cursor: none;
+    pointer-events: none;
+}
+
+.tap-blocker.active {
+    pointer-events: auto;
 }
 
 .modal-overlay {

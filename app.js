@@ -20,6 +20,7 @@ let isPlaying = false;
 let playButtonTimeout = null;
 let lastPlayerInfo = null;
 let progressInterval = null;
+let playFallbackTimer = null;
 
 function loadData() {
     try {
@@ -280,12 +281,16 @@ function initGlobalEvents() {
             lastPlayerInfo.currentTime = msg.info.currentTime;
         }
         if (msg.info.playerState !== undefined) {
-            if (msg.info.playerState === 1 && !isPlaying) {
+            const state = msg.info.playerState;
+            if (state === 1 && !isPlaying) {
+                clearTimeout(playFallbackTimer);
                 isPlaying = true;
+                setTapBlocker(true);
                 updatePlayButton();
                 showPlayButton(false);
-            } else if (msg.info.playerState === 2 && isPlaying) {
+            } else if ((state === 2 || state === 0 || state === 5) && isPlaying) {
                 isPlaying = false;
+                setTapBlocker(false);
                 updatePlayButton();
                 showPlayButton(true);
             }
@@ -502,28 +507,40 @@ function playVideo(video) {
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + video.videoId +
         '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&enablejsapi=1&origin=' +
         encodeURIComponent(location.origin);
-    isPlaying = true;
     updatePlayButton();
     lastPlayerInfo = null;
     document.getElementById('progress-fill').style.width = '0%';
     document.getElementById('time-current').textContent = '0:00';
     document.getElementById('time-remaining').textContent = '-0:00';
-    showPlayButton(false);
+    setTapBlocker(false);
+    showPlayButton(true);
     document.getElementById('player-overlay').classList.remove('hidden');
     startProgressPolling();
     setTimeout(requestFullscreen, 100);
 }
 
+function setTapBlocker(active) {
+    document.getElementById('tap-blocker').classList.toggle('active', active);
+}
+
 function togglePlay() {
     if (!isPlaying) {
         playerCommand('playVideo');
-        isPlaying = true;
+        clearTimeout(playFallbackTimer);
+        playFallbackTimer = setTimeout(() => {
+            if (!isPlaying) {
+                setTapBlocker(false);
+                document.getElementById('toggle-play').classList.add('hidden');
+            }
+        }, 900);
     } else {
         playerCommand('pauseVideo');
         isPlaying = false;
+        setTapBlocker(false);
+        updatePlayButton();
+        showPlayButton(true);
     }
     updatePlayButton();
-    showPlayButton(!isPlaying);
 }
 
 function updatePlayButton() {
@@ -555,6 +572,7 @@ function exitFullscreen() {
 function closeVideo() {
     exitFullscreen();
     clearTimeout(playButtonTimeout);
+    clearTimeout(playFallbackTimer);
     stopProgressPolling();
     const iframe = document.getElementById('player-iframe');
     iframe.src = '';
