@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'videoPlayerData';
+const APP_VERSION = 'v23';
 const EMOJIS = ['🎵', '🚂', '🦕', '🐶', '🚙', '🎨', '⚽', '🧸', '🌟', '🏰', '🍎', '🐳', '🚜', '🦄', '📚', '🦉'];
 const COLORS = ['#5f27cd', '#ee5253', '#ff9f43', '#10ac84', '#48dbfb', '#f368e9', '#54a0ff', '#feca57'];
 const DEFAULT_PIN = '1234';
@@ -189,6 +190,7 @@ function init() {
     initBackground();
     initGlobalEvents();
     selectMediaType('video');
+    showToast('App-Version ' + APP_VERSION);
     if (data.pin === DEFAULT_PIN) {
         showToast('Elternbereich: Standard-PIN ist 1234 – bitte ändern!');
     }
@@ -290,7 +292,6 @@ function initGlobalEvents() {
                 setTapBlocker(true);
                 updatePlayButton();
                 showPlayButton(false);
-                if (needsMutedStart) startUnmute();
             } else if ((state === 2 || state === 0 || state === 5) && isPlaying) {
                 isPlaying = false;
                 setTapBlocker(false);
@@ -503,25 +504,7 @@ function playerHandshake() {
     }
 }
 
-function isIosDevice() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-}
-
-let needsMutedStart = false;
-let unmuteRetryTimer = null;
 let captionsOffTimer = null;
-
-function startUnmute() {
-    clearTimeout(unmuteRetryTimer);
-    let tries = 0;
-    const send = () => {
-        playerCommand('unMute');
-        tries++;
-        if (tries < 5) unmuteRetryTimer = setTimeout(send, 400);
-    };
-    send();
-}
 
 function startCaptionsOff() {
     clearInterval(captionsOffTimer);
@@ -537,10 +520,8 @@ function playVideo(video) {
     const isAudio = currentCategory && currentCategory.type === 'audio';
     document.getElementById('audio-cover').classList.toggle('hidden', !isAudio);
     const iframe = document.getElementById('player-iframe');
-    needsMutedStart = isIosDevice();
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + video.videoId +
-        '?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&hl=de&cc_lang_pref=de' +
-        (needsMutedStart ? '&mute=1' : '') +
+        '?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&cc_load_policy=0&hl=de&cc_lang_pref=de' +
         '&enablejsapi=1&origin=' +
         encodeURIComponent(location.origin);
     updatePlayButton();
@@ -549,7 +530,7 @@ function playVideo(video) {
     document.getElementById('time-current').textContent = '0:00';
     document.getElementById('time-remaining').textContent = '-0:00';
     setTapBlocker(false);
-    showPlayButton(false);
+    showPlayButton(true);
     startCaptionsOff();
     document.getElementById('player-overlay').classList.remove('hidden');
     startProgressPolling();
@@ -619,7 +600,6 @@ function closeVideo() {
     clearTimeout(playButtonTimeout);
     clearTimeout(playFallbackTimer);
     clearTimeout(playRetryTimer);
-    clearTimeout(unmuteRetryTimer);
     clearInterval(captionsOffTimer);
     stopProgressPolling();
     const iframe = document.getElementById('player-iframe');
