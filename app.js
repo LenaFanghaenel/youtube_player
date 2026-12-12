@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'videoPlayerData';
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v30';
 const EMOJIS = ['🎵', '🚂', '🦕', '🐶', '🚙', '🎨', '⚽', '🧸', '🌟', '🏰', '🍎', '🐳', '🚜', '🦄', '📚', '🦉'];
 const COLORS = ['#5f27cd', '#ee5253', '#ff9f43', '#10ac84', '#48dbfb', '#f368e9', '#54a0ff', '#feca57'];
 const DEFAULT_PIN = '1234';
@@ -193,7 +193,7 @@ function defaultCategories() {
                     { id: 'v-conniv-9', videoId: 'jb_9yy-bIFE', title: 'Folge 9 – Conni auf dem Bauernhof' },
                     { id: 'v-conniv-10', videoId: 'Nl2Twe12R34', title: 'Folge 10 – Conni tanzt' },
                     { id: 'v-conniv-11', videoId: 'Xq6v2FtzC0Y', title: 'Folge 11 – Conni hat Geburtstag' },
-                    { id: 'v-conniv-15', videoId: 'I2IviY9sgis', title: 'Folge 15 – Conni und der Osterhase' },
+                    { id: 'v-conniv-12', videoId: 'VQ8aeA4vaN8', title: 'Folge 12 – Conni lernt die Uhrzeit' },
                     { id: 'v-conniv-28', videoId: 's8N6MzH8Y1Y', title: 'Folge 28 – Conni auf der Burg' },
                     { id: 'v-conniv-29', videoId: 'il8GtxseGCE', title: 'Folge 29 – Conni auf Waldsafari' },
                     { id: 'v-conniv-30', videoId: 'peBLPdO2Qs4', title: 'Folge 30 – Conni lässt Drachen steigen' },
