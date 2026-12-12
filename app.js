@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'videoPlayerData';
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 const EMOJIS = ['🎵', '🚂', '🦕', '🐶', '🚙', '🎨', '⚽', '🧸', '🌟', '🏰', '🍎', '🐳', '🚜', '🦄', '📚', '🦉'];
 const COLORS = ['#5f27cd', '#ee5253', '#ff9f43', '#10ac84', '#48dbfb', '#f368e9', '#54a0ff', '#feca57'];
 const DEFAULT_PIN = '1234';
@@ -193,16 +193,13 @@ function defaultCategories() {
                     { id: 'v-conniv-9', videoId: 'jb_9yy-bIFE', title: 'Folge 9 – Conni auf dem Bauernhof' },
                     { id: 'v-conniv-10', videoId: 'Nl2Twe12R34', title: 'Folge 10 – Conni tanzt' },
                     { id: 'v-conniv-11', videoId: 'Xq6v2FtzC0Y', title: 'Folge 11 – Conni hat Geburtstag' },
-                    { id: 'v-conniv-12', videoId: 'VQ8aeA4vaN8', title: 'Folge 12 – Conni lernt die Uhrzeit' },
                     { id: 'v-conniv-15', videoId: 'I2IviY9sgis', title: 'Folge 15 – Conni und der Osterhase' },
-                    { id: 'v-conniv-22', videoId: '01JWi2cwpfs', title: 'Folge 22 – Conni spielt Fußball' },
                     { id: 'v-conniv-28', videoId: 's8N6MzH8Y1Y', title: 'Folge 28 – Conni auf der Burg' },
                     { id: 'v-conniv-29', videoId: 'il8GtxseGCE', title: 'Folge 29 – Conni auf Waldsafari' },
                     { id: 'v-conniv-30', videoId: 'peBLPdO2Qs4', title: 'Folge 30 – Conni lässt Drachen steigen' },
                     { id: 'v-conniv-31', videoId: 'hS7cIUfK4ik', title: 'Folge 31 – Conni übernachtet bei Julia' },
                     { id: 'v-conniv-32', videoId: 'NC4uzRGKI3s', title: 'Folge 32 – Conni beim Frisör' },
                     { id: 'v-conniv-34', videoId: 'ZLSRCUpMCQg', title: 'Folge 34 – Conni und das Froschkonzert' },
-                    { id: 'v-conniv-37', videoId: 'OcVFKQPi4mw', title: 'Folge 37 – Conni feiert Fasching' },
                     { id: 'v-conniv-38', videoId: 'VFt9A_N_GNw', title: 'Folge 38 – Conni macht Flohmarkt' },
                     { id: 'v-conniv-39', videoId: 'AasgMy4sIMw', title: 'Folge 39 – Conni auf der Baustelle' },
                     { id: 'v-conniv-40', videoId: 'AI3H78anb5U', title: 'Folge 40 – Conni fährt Schlittschuh' },
