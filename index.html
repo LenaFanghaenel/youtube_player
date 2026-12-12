@@ -16,7 +16,7 @@
     <link rel="apple-touch-icon" sizes="512x512" href="icon_512.png">
     <link rel="icon" type="image/png" href="icon_192.png">
 
-    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
     <canvas id="background"></canvas>
@@ -48,7 +48,7 @@
             <button class="player-btn" id="close-player" title="Schließen">✖️</button>
         </div>
         <div class="player-frame">
-            <iframe id="player-iframe" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+            <div id="player-div"></div>
             <div class="audio-cover hidden" id="audio-cover">🎧</div>
             <div class="tap-blocker" id="tap-blocker"></div>
             <button class="big-play-btn" id="toggle-play" title="Pause/Abspielen">⏸️</button>
@@ -122,7 +122,8 @@
 
     <div class="toast hidden" id="toast"></div>
 
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=11"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
