@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'videoPlayerData';
-const APP_VERSION = 'v30';
+const APP_VERSION = 'v31';
 const EMOJIS = ['🎵', '🚂', '🦕', '🐶', '🚙', '🎨', '⚽', '🧸', '🌟', '🏰', '🍎', '🐳', '🚜', '🦄', '📚', '🦉'];
 const COLORS = ['#5f27cd', '#ee5253', '#ff9f43', '#10ac84', '#48dbfb', '#f368e9', '#54a0ff', '#feca57'];
 const DEFAULT_PIN = '1234';
@@ -706,6 +706,7 @@ function openPinModal() {
     }
     pinEntry = '';
     renderPinDots();
+    document.getElementById('pin-version').textContent = 'App-Version ' + APP_VERSION;
     document.getElementById('pin-error').classList.add('hidden');
     document.getElementById('pin-modal').classList.remove('hidden');
 }

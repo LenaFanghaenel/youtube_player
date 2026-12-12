@@ -1,4 +1,4 @@
-const CACHE_NAME = 'video-player-v30';
+const CACHE_NAME = 'video-player-v31';
 const ASSETS = [
     './',
     './index.html',
